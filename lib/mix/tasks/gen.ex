@@ -9,7 +9,6 @@ defmodule Mix.Tasks.Gen do
   - Runs dialyzer if applicable.
   - Generates documentation for the project if applicable.
   - Shows outdated Hex deps for the current project.
-  - Produces a DOT graph description of the dependency tree.
   - Prints the app version.
   - Performs `git push` if option `--inc` specified.
   - Installs an escript locally if applicable and option `--inc` specified.
@@ -99,7 +98,8 @@ defmodule Mix.Tasks.Gen do
       :exit, _reason -> :ok
     end
 
-    Cmd.run(~w/elixir --color -S mix deps.tree --format dot/)
+    # `mix dependents.tree` now takes care of that...
+    # Cmd.run(~w/elixir --color -S mix deps.tree --format dot/)
     Cmd.run(~w<elixir --color -S mix ver>)
 
     if "--inc" in args do
