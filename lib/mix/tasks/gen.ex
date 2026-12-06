@@ -98,7 +98,7 @@ defmodule Mix.Tasks.Gen do
       :exit, _reason -> :ok
     end
 
-    # `mix dependents.tree` now takes care of that...
+    # App `dependents_tree` no longer needs files `deps_tree.dot`...
     # Cmd.run(~w/elixir --color -S mix deps.tree --format dot/)
     Cmd.run(~w<elixir --color -S mix ver>)
 
